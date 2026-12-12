@@ -7,6 +7,7 @@
 ![Blob Storage](https://img.shields.io/badge/Azure%20Blob%20Storage-0089D6?logo=microsoftazure&logoColor=white)
 ![Azure SQL Database](https://img.shields.io/badge/Azure%20SQL%20Database-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Entity Framework Core](https://img.shields.io/badge/EF%20Core-68217A?logo=dotnet&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?logo=jsonwebtokens&logoColor=white)
 ![Angular](https://img.shields.io/badge/Angular%2021-DD0031?logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Sass](https://img.shields.io/badge/Sass-CC6699?logo=sass&logoColor=white)
@@ -245,98 +246,99 @@ Course-Manager/
 ├─ package.json
 ├─ package-lock.json
 ├─ README.md
-├─ CourseManager.Client/
-│  ├─ angular.json
-│  ├─ package.json
-│  ├─ tsconfig.json
-│  ├─ tsconfig.app.json
-│  ├─ tsconfig.spec.json
-│  ├─ .editorconfig
-│  ├─ .prettierrc
-│  ├─ public/
-│  └─ src/
-│     ├─ index.html
-│     ├─ main.ts
-│     ├─ styles.scss
-│     ├─ environments/
-│     │  ├─ environment.ts
-│     │  └─ environment.prod.ts
-│     └─ app/
-│        ├─ app.ts
-│        ├─ app.html
-│        ├─ app.routes.ts
-│        ├─ app.config.ts
-│        ├─ theme.service.ts
-│        ├─ groups.service.ts
-│        ├─ auth/
-│        │  ├─ auth.guard.ts
-│        │  └─ auth.interceptor.ts
-│        ├─ login/
-│        │  ├─ login.ts
-│        │  └─ login.html
-│        ├─ home/
-│        ├─ layout/
-│        ├─ all-courses/
-│        ├─ course-view/
-│        ├─ course-section-view/
-│        ├─ group-view/
-│        ├─ persons/
-│        ├─ participant-detail/
-│        ├─ create-course/
-│        ├─ create-course-section/
-│        ├─ create-group/
-│        ├─ edit-group/
-│        ├─ person-creator/
-│        ├─ content-module/
-│        │  └─ file-preview/
-│        ├─ confirm-dialog/
-│        ├─ modal-window/
-│        ├─ shared/
-│        │  └─ snackbar/
-│        ├─ api-services/
-│        │  ├─ auth-api-service.ts
-│        │  ├─ course-api-service.ts
-│        │  ├─ course-section-api-service.ts
-│        │  ├─ group-api-service.ts
-│        │  ├─ person-api-service.ts
-│        │  ├─ relations-api-service.ts
-│        │  └─ file-api-services.ts
-│        └─ not-found/
-└─ CourseManager.Server/
-   ├─ Program.cs
-   ├─ appsettings.json
-   ├─ appsettings.Development.json
-   ├─ CourseManager.Server.csproj
-   ├─ Deploy.ps1
-   ├─ Data/
-   │  └─ AppDbContext.cs
-   ├─ DTOs/
-   │  ├─ AuthDtos.cs
-   │  ├─ CourseDtos.cs
-   │  ├─ CourseSectionDtos.cs
-   │  ├─ GroupDtos.cs
-   │  └─ PersonDtos.cs
-   ├─ Endpoints/
-   │  ├─ AuthEndpoints.cs
-   │  ├─ CourseEndpoints.cs
-   │  ├─ CourseSectionEndpoints.cs
-   │  ├─ GroupEndpoints.cs
-   │  ├─ PersonEndpoints.cs
-   │  ├─ RelationsEndpoints.cs
-   │  └─ FileEndpoints.cs
-   ├─ Migrations/
-   ├─ Models/
-   │  ├─ AppUser.cs
-   │  ├─ Course.cs
-   │  ├─ FileAsset.cs
-   │  └─ Person.cs
-   ├─ Repositories/
-   ├─ Services/
-   │  ├─ BlobService.cs
-   │  ├─ CurrentUserHelper.cs
-   │  └─ TokenService.cs
-   ├─ Properties/
-   └─ wwwroot/
+├─ Assets/
+└─ CourseManager/
+   ├─ CourseManager.Client/
+   │  ├─ angular.json
+   │  ├─ package.json
+   │  ├─ tsconfig.json
+   │  ├─ tsconfig.app.json
+   │  ├─ tsconfig.spec.json
+   │  ├─ .editorconfig
+   │  ├─ .prettierrc
+   │  ├─ public/
+   │  └─ src/
+   │     ├─ index.html
+   │     ├─ main.ts
+   │     ├─ styles.scss
+   │     ├─ environments/
+   │     │  ├─ environment.ts
+   │     │  └─ environment.prod.ts
+   │     └─ app/
+   │        ├─ app.ts
+   │        ├─ app.html
+   │        ├─ app.routes.ts
+   │        ├─ app.config.ts
+   │        ├─ theme.service.ts
+   │   │        ├─ auth/
+   │        │  ├─ auth.guard.ts
+   │        │  └─ auth.interceptor.ts
+   │        ├─ login/
+   │        │  ├─ login.ts
+   │        │  └─ login.html
+   │        ├─ home/
+   │        ├─ layout/
+   │        ├─ all-courses/
+   │        ├─ course-view/
+   │        ├─ course-section-view/
+   │        ├─ group-view/
+   │        ├─ persons/
+   │        ├─ participant-detail/
+   │        ├─ create-course/
+   │        ├─ create-course-section/
+   │        ├─ create-group/
+   │        ├─ edit-group/
+   │        ├─ person-creator/
+   │        ├─ content-module/
+   │        │  └─ file-preview/
+   │        ├─ confirm-dialog/
+   │        ├─ modal-window/
+   │        ├─ shared/
+   │        │  └─ snackbar/
+   │        ├─ api-services/
+   │        │  ├─ auth-api-service.ts
+   │        │  ├─ course-api-service.ts
+   │        │  ├─ course-section-api-service.ts
+   │        │  ├─ group-api-service.ts
+   │        │  ├─ person-api-service.ts
+   │        │  ├─ relations-api-service.ts
+   │        │  └─ file-api-services.ts
+   │        └─ not-found/
+   └─ CourseManager.Server/
+      ├─ Program.cs
+      ├─ appsettings.json
+      ├─ appsettings.Development.json
+      ├─ CourseManager.Server.csproj
+      ├─ Deploy.ps1
+      ├─ Data/
+      │  └─ AppDbContext.cs
+      ├─ DTOs/
+      │  ├─ AuthDtos.cs
+      │  ├─ CourseDtos.cs
+      │  ├─ CourseSectionDtos.cs
+      │  ├─ GroupDtos.cs
+      │  └─ PersonDtos.cs
+      ├─ Endpoints/
+      │  ├─ AuthEndpoints.cs
+      │  ├─ CourseEndpoints.cs
+      │  ├─ CourseSectionEndpoints.cs
+      │  ├─ GroupEndpoints.cs
+      │  ├─ PersonEndpoints.cs
+      │  ├─ RelationsEndpoints.cs
+      │  └─ FileEndpoints.cs
+      ├─ Migrations/
+      ├─ Models/
+      │  ├─ AppUser.cs
+      │  ├─ Course.cs
+      │  ├─ FileAsset.cs
+      │  └─ Person.cs
+      ├─ Repositories/
+      ├─ Services/
+      │  ├─ BlobService.cs
+      │  ├─ CurrentUserHelper.cs
+      │  └─ TokenService.cs
+      ├─ Properties/
+      └─ wwwroot/
 ```
 
 ---
@@ -365,16 +367,24 @@ Frontend startar på `http://localhost:4200` och proxyar API-anrop till backend.
 ### Starta backend separat
 
 ```powershell
-cd CourseManager.Server
+cd CourseManager/CourseManager.Server
 dotnet run
 ```
 
 ### Starta frontend separat
 
 ```powershell
-cd CourseManager.Client
+cd CourseManager/CourseManager.Client
 npm install
 npm start
+```
+
+### Kör tester
+
+Frontend-testerna skrivs med Vitest (`*.spec.ts` för API-tjänsterna). Kör dem från rot-mappen:
+
+```powershell
+npm test
 ```
 
 ---
@@ -384,7 +394,7 @@ npm start
 Automatisk deploy till Azure med PowerShell:
 
 ```powershell
-.\CourseManager.Server\Deploy.ps1
+.\CourseManager\CourseManager.Server\Deploy.ps1
 ```
 
 ---
