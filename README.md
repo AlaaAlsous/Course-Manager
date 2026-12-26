@@ -188,6 +188,7 @@ Systemet använder följande Azure-tjänster:
 
 - `GET /api/course-section` — Lista alla kurssektioner
 - `GET /api/course-section/{sectionId}` — Hämta en kurssektion
+- `GET /api/course-section/course/{courseId}` — Lista kurssektioner för en kurs
 - `POST /api/course-section` — Skapa kurssektion
 - `PUT /api/course-section/{sectionId}` — Uppdatera kurssektion
 - `DELETE /api/course-section/{sectionId}` — Ta bort kurssektion
@@ -196,6 +197,7 @@ Systemet använder följande Azure-tjänster:
 
 - `GET /api/group` — Lista alla grupper
 - `GET /api/group/{groupId}` — Hämta en grupp
+- `GET /api/group/course-section/{sectionId}` — Lista grupper för en kurssektion
 - `POST /api/group` — Skapa grupp
 - `PUT /api/group/{groupId}` — Uppdatera grupp
 - `DELETE /api/group/{groupId}` — Ta bort grupp
@@ -210,12 +212,17 @@ Systemet använder följande Azure-tjänster:
 
 ### Relationer: api/relations
 
-- `POST /api/relations/course` — Tilldela deltagare till kurs
-- `DELETE /api/relations/course/{courseId}/{personId}` — Ta bort deltagare från kurs
-- `POST /api/relations/course-section` — Tilldela deltagare till kurssektion
-- `DELETE /api/relations/course-section/{sectionId}/{personId}` — Ta bort deltagare från kurssektion
-- `POST /api/relations/group` — Tilldela deltagare till grupp
-- `DELETE /api/relations/group/{groupId}/{personId}` — Ta bort deltagare från grupp
+- `GET /api/relations/course/{courseId}/people` — Lista deltagare i kurs
+- `POST /api/relations/course/{courseId}/people/{personId}` — Tilldela deltagare till kurs
+- `DELETE /api/relations/course/{courseId}/people/{personId}` — Ta bort deltagare från kurs
+- `GET /api/relations/section/{sectionId}/people` — Lista deltagare i kurssektion
+- `POST /api/relations/section/{sectionId}/people/{personId}` — Tilldela deltagare till kurssektion
+- `DELETE /api/relations/section/{sectionId}/people/{personId}` — Ta bort deltagare från kurssektion
+- `GET /api/relations/group/{groupId}/people` — Lista deltagare i grupp
+- `POST /api/relations/group/{groupId}/people/{personId}` — Tilldela deltagare till grupp
+- `DELETE /api/relations/group/{groupId}/people/{personId}` — Ta bort deltagare från grupp
+- `GET /api/relations/person/{personId}` — Hämta deltagarens kopplingar
+- `GET /api/relations/person/{personId}/overview` — Hämta översikt för deltagaren
 
 ### Filer: api/files
 
@@ -243,6 +250,7 @@ Systemet använder följande Azure-tjänster:
 ```text
 Course-Manager/
 ├─ .gitignore
+├─ LICENSE
 ├─ package.json
 ├─ package-lock.json
 ├─ README.md
@@ -270,7 +278,7 @@ Course-Manager/
    │        ├─ app.routes.ts
    │        ├─ app.config.ts
    │        ├─ theme.service.ts
-   │   │        ├─ auth/
+   │        ├─ auth/
    │        │  ├─ auth.guard.ts
    │        │  └─ auth.interceptor.ts
    │        ├─ login/
@@ -337,8 +345,7 @@ Course-Manager/
       │  ├─ BlobService.cs
       │  ├─ CurrentUserHelper.cs
       │  └─ TokenService.cs
-      ├─ Properties/
-      └─ wwwroot/
+      └─ Properties/
 ```
 
 ---
